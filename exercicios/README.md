@@ -1,5 +1,5 @@
 # Agendamento de consultas
-Este exercício utiliza comandos DDL para construir tabelas do contexto "Agendamento de consultas", tendo como base o diagrama Entidade-Relacionamento (ER) e o dicionário de dados do cenário em questão, além do contexto escrito.
+Este exercício utiliza comandos DDL e DML para construir tabelas do contexto "Agendamento de consultas", tendo como base o diagrama Entidade-Relacionamento (ER) e o dicionário de dados do cenário em questão, além do contexto escrito.
 
 ## Contexto do projeto
 Confira abaixo o contexto do sistema agendamentos de consultas, que foi fornecido para a construção deste exercício.
