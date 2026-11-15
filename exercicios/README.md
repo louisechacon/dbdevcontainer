@@ -20,3 +20,68 @@ Os dados dos médicos (CRM, nome completo, especialidades, data de nascimento, C
 Confira o diagrama ER que orientou o desenvolvimento deste exercício.
 
 ![Diagrama ER](imgs/diagramaER.png)
+
+## Comandos DML
+Após a utilização de comandos DDL, foram utilizados comandos DML, seguindo as instruções abaixo:
+
+### Cadastrar os elementos segundo as especificações abaixo (Comandos INSERT)
+#### Dados da tabela pessoa
+
+| nome      | e-mail         | cpf | data de nascimento | endereço    | telefone |
+|-----------|----------------|-----|--------------------|-------------|----------|
+| Pedro I   | pp@email.com   | 002 | 10-01-1479         | R. Vasco    | NULL     |
+| Pedro II  | ps@email.com   | 003 | 10-02-1516         | R. Flamengo | 5501     |
+| D João VI | dj@email.com   | 001 | 01-12-1415         | R. Portugal | NULL     |
+| JJ Xavier | jj@email.com   | 004 | 12-11-1746         | R. Minas    | 5502     |
+
+#### Dados da tabela paciente
+
+| cpf | senha  | plano de saúde |
+|-----|--------|----------------|
+| 002 | senha1 | Não            |
+| 003 | senha2 | Sim            |
+
+#### Dados da tabela médico
+
+| cpf | crm |
+|-----|-----|
+| 001 | 111 |
+| 004 | 112 |
+
+#### Dados da tabela especialidade
+
+| descrição     |
+|---------------|
+| Pediatra      |
+| Cardiologista |
+| Ortopedista   |
+
+#### Dados da tabela medico_especialidade
+
+| cpf médico | identificador especialidade |
+|------------|-----------------------------|
+| 001        | 01                          |
+| 004        | 02                          |
+| 004        | 03                          |
+
+#### Dados da tabela agendamento
+
+| cpf paciente | cpf médico | Data/hora Consulta  | Data/hora Agendamento | valor da Consulta |
+|--------------|------------|---------------------|-----------------------|-------------------|
+| 002          | 001        | 14-04-1782 16:00    | 14-03-1782 10:04:45   | R$ 80             |
+| 002          | 004        | 15-04-1782 10:00:00 | 14-03-1782 10:04:45   | R$ 100            |
+| 002          | 004        | 17-05-1783 08:00:00 | 10-05-1783 16:32:00   | R$ 100            |
+| 003          | 001        | 17-05-1783 08:30:00 | 09-05-1783 09:05:56   | R$ 0              |
+
+### Implementar os seguintes comandos de atualização (comando UPDATE)
+- Atualizar a data de nascimento de "D João VI", ele nasceu em "01-12-1416".
+- Atualizar o telefone e e-mail de "D Pedro I" para "5503" e "pf@email.com" , respectivamente.
+- Atualizar os números de telefone adicionando um dígito "9" no início. Por exemplo, o número "5501" será atualizado para "95501". 
+- As consultas do dia "17-05-1783" devem ser adiadas para o dia "19-05-1783", e o valor das consultas alteradas para R$ 150,00.
+- O médico "JJ Xavier" não atenderá como "Cardiologista", somente como "Pediatra" e também "Ortopedista".
+
+### Executar os seguintes comandos de remoção (comando DELETE)
+- O paciente "Pedro I" cancelou a consulta agendada para o dia "19-05-1783".
+- Remover os agendamentos com o médico "D João VI" com o custo de R$ 0,00. Utilize essas duas condições no comando DELETE.
+- Remover os pacientes que possuem plano de saúde ou que não possuem telefone.
+- O médico "JJ Xavier" deve ser removido da base de dados.
